@@ -3,7 +3,7 @@
 ## 1. Executive Summary
 RecompRatio is a high-energy, data-driven Athletic Body Composition Engine built strictly for hardcore athletes and competitive gym-goers who want to strip fat and build power simultaneously. Instead of chasing arbitrary weight loss on a scale, RecompRatio focuses entirely on optimizing the exact fat-to-muscle ratio within a strict, user-defined timeline.
 
-By utilizing an **Inverse Data Model** and a **Freemium monetization framework**, RecompRatio eliminates decision fatigue and app fatigue. It consumes raw data from existing tech stacks (Renpho, Apple Health, MyFitnessPal) and processes it through an internal pattern-learning algorithm to deliver automated, actionable execution plans (Workouts, 5x5 Curated Food Matrix) for the bilingual Belgian athletic market (Brussels & Wallonia).
+By utilizing an **Inverse Data Model**, a **5x5 Curated Food Matrix**, and the **Weekend Shield & Rebound Protocol**, RecompRatio eliminates decision fatigue and app fatigue. It consumes raw data from existing tech stacks (Renpho, Apple Health, MyFitnessPal) and processes it through an internal pattern-learning algorithm to deliver automated, actionable execution plans for the bilingual Belgian athletic market (Brussels & Wallonia).
 
 ---
 
@@ -13,11 +13,12 @@ Dedicated athletes in Belgium are forced to act as their own data analysts becau
 ---
 
 ## 3. Product Pillars & BA Scope
-The scope of this business analysis document focuses on validating and mapping the requirements for four core architectural pillars:
-1.  **The Inverse Data Engine:** Ingesting asynchronous API data from third-party ecosystems (Apple Health, Renpho Smart Scales, MyFitnessPal historic logs) into a unified internal data model.
-2.  **The 5x5 Curated Food Matrix:** A closed-loop internal database offering exactly 5 elite, macro-matched meal profiles per slot (Breakfast, Lunch, Dinner) to eliminate choice paralysis.
+The scope of this business analysis document focuses on validating and mapping the requirements for five core architectural pillars:
+1.  **The Inverse Data Engine:** Ingesting asynchronous API data from third-party ecosystems (Apple HealthKit, Renpho Smart Scales, MyFitnessPal historic logs) into a unified internal data model.
+2.  **The 5x5 Curated Food Matrix:** A closed-loop internal database offering exactly 5 elite, macro-matched meal profiles per slot (Breakfast, Lunch, Dinner) to eliminate choice paralysis and unlogged errors.
 3.  **Closed-Loop Workout Integration:** Dynamically shifting carbohydrate and protein thresholds based on real-time daily training stress vs. recovery days.
-4.  **Pattern-Learning Habit Guardrails:** An algorithmic monitoring layer that flags drops in Non-Exercise Activity Thermogenesis (NEAT) and weekend lifestyle fluid fluctuations before an athlete derails.
+4.  **The Weekend Shield & Rebound Protocol:** A tactical, data-driven mathematical algorithm that detects lifestyle or nutritional deviations and deploys localized corrective levers to defend the 12-week timeline without sacrificing muscle mass.
+5.  **Pattern-Learning Habit Guardrails:** An algorithmic monitoring layer that flags drops in Non-Exercise Activity Thermogenesis (NEAT) and weekend lifestyle fluid fluctuations before an athlete derails.
 
 ---
 
@@ -27,11 +28,10 @@ To drive viral adoption among competitive athletes while building a sustainable 
 ### 🔓 Free Tier (The Data Ingestion Engine)
 *   **The Inverted Sync:** Automated ingestion of basic data points (Steps, Weight) from Apple Health / Google Fit.
 *   **The 5-Second Fail-Safe Log:** Manual fallback logging mechanism for rapid, offline data entries when APIs fail.
-*   **Basic Workout Logger:** Digital entry of standard sets and reps.
+*   **Basic Workout Logger:** Digital entry of standard sets and reps at local gyms like Basic-Fit.
 
-### 👑 Premium Tier (The Execution Engine)
-*   **Deep Composition Integration:** Direct parsing of Renpho / Basic-Fit matrix scale metrics (Skeletal Muscle Mass, Body Fat %, Visceral Fat) with trend-smoothing algorithms.
-*   **The 5x5 Food Matrix Automation:** Automated weekly generation of localized Belgian food choices tailored to workout intensity.
+### 👑 Premium Tier (The Execution & Rebound Engine)
+*   **Deep Composition Integration:** Direct parsing of Renpho scale metrics (Skeletal Muscle Mass, Body Fat %, Visceral Fat) with trend-smoothing algorithms.
+*   **The 5x5 Food Matrix Automation:** Automated generation of localized Belgian food choices tailored to workout intensity.
+*   **The Rebound Protocol Automation:** Algorithmic calculation of caloric surplus debts and immediate delivery of interactive correction choices (Calorie Shaving, LISS Cardio Injections, Satiety Window Shifting).
 *   **Proactive Habit Guardrails:** Pattern-learning push notifications predicting habit vulnerabilities based on historical weekend drops.
-
-
