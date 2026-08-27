@@ -37,3 +37,31 @@ To ensure product features directly solve real user pain points, the following p
     *   **Local Food Friction:** Standard tracking apps lack accurate data for everyday Belgian supermarket products from **Colruyt** or **Delhaize**, leading to manual logging errors during night shifts.
     *   **NEAT Crashes:** Due to exhausting shift patterns, her spontaneous activity (NEAT) drops drastically on certain days, which standard apps completely fail to catch.
 *   **How RecompRatio Solves It:** The **Inverse Data Engine** tracks her raw Skeletal Muscle Mass trends via her smart scale, keeping her motivated through scale plateaus. The **Habit Guardrails** warn her via proactive alerts when her activity levels drop during shift changes.
+
+### 🏋️‍♂️ Featured Persona: The "Stuck Athlete"
+*   **Name:** Thomas De Smet
+*   **Age:** 29 | **Location:** Antwerp, Belgium
+*   **Occupation:** Software Project Manager
+*   **Profile:** Experienced Functional Fitness / Strength Athlete (5+ years lifting)
+*   **Current Metrics:** 88 kg | 20% Body Fat | 178 cm
+*   **Target Metric:** 82 kg | 15% Body Fat
+*   **Target Timeline:** 12 Weeks (Strict Competition / Summer Deadline)
+*   **Psychographic Profile & Mindset**
+    *  Thomas is highly disciplined, data-driven, and intense. He trains 4–5 times a week at Basic-Fit, tracks his steps religiously, and monitors his weight daily on his Renpho scale. Despite this effort, he has been stuck at 20% body fat for months. He feels like he is doing everything right, leading to immense psychological burnout and the creeping belief that his metabolism is "broken."
+
+*   **Blind Spots & Frictions**
+    *   **Hidden Caloric Surplus:** While Thomas logs his main meals in MyFitnessPal, he falls victim to "tracker fatigue." He neglects to log weekend sauces, cooking oils, corporate snacks, or liquid calories during social outings. He eats in a caloric surplus without realizing it.
+    *   **Consistency Whiplash (The Weekend Reset):** He executes his plan perfectly from Monday to Thursday. However, due to mid-week dietary restrictions and massive weekend lifestyle shifts (Belgian social/beer culture, eating out, and family gatherings), he overreaches.
+    *   **The Weekend NEAT Collapse:** When Thomas isn't commuting or pacing at his project management job, his active movement (NEAT) completely collapses. He sits more, moves less, but consumes denser, unlogged calories—effectively erasing his entire Monday-to-Thursday deficit in less than 48 hours.
+    *   **Data Fragmentation:** His step count is in Apple Health, his weight is in Renpho, and his estimated calories are in MyFitnessPal. Because nothing connects these into a single dashboard, he cannot see that his weekend activity drops drastically while his calories spike. He is forced to act as his own data scientist.
+
+*   **Core Pain Points (The "Why" He Needs RecompRatio)**
+    *  **Log Exhaustion:** He is tired of scanning barcodes, searching massive crowd-sourced databases, and guessing macro entries for every meal.
+    *  **Mainstream App Panic:** His current tracking app tells him to eat fewer calories every time his scale weight plateaus, ignoring the fact that he is trying to retain his hard-earned skeletal muscle mass.
+    *  **The Friday Pivot:** He lacks a structured, automated plan for the weekend that accounts for lower gym activity and higher social temptation.
+    *  **No Accountability for Deviations:** When he slips up on a Saturday night, mainstream apps offer no tactical guidance on how to fix it, leading to a "screw it, I'll start over next Monday" spiral.
+
+*   **How RecompRatio Solves Thomas's Problem**
+    *   **Eliminating the Hidden Surplus:** Instead of logging food reactively, the **5x5 Curated Meal Matrix** provides 5 pre-calculated choices per slot. He simply picks a meal profile, dropping the tracking margin for error to zero.
+    *   **Automated Correction:** Instead of telling him to starve himself after a weekend surplus, the app activates the **Weekend Shield & Rebound Protocol**. It presents him with 3 algorithmic, muscle-preserving choices (Calorie Banking, LISS cardio injections, or Intermittent Fasting window shifts) to erase the calorie debt within a 72-hour window.
+    *   **Unified Dashboard:** Aggregates Renpho data and Apple Health steps to visually highlight exactly where his NEAT collapses relative to his weight fluctuations.
