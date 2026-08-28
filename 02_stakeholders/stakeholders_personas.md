@@ -1,4 +1,3 @@
-
 # Stakeholder Analysis & User Personas: RecompRatio
 
 ## 1. Internal & External Stakeholder Matrix
@@ -6,62 +5,82 @@ To successfully build RecompRatio, requirements must be elicited from and valida
 
 | Stakeholder Role | Type | Interest / Expectations | Impact on Project |
 | :--- | :--- | :--- | :--- |
-| **Data Engineer / Architect** | Internal | Needs clean, structured API schemas from third-party aggregators (Apple HealthKit, Renpho Bluetooth/Cloud). Concerned with data normalization. | **High** - Responsible for the success of the Inverse Data Model. |
-| **Full-Stack Developer** | Internal | Demands clear, unambiguous User Stories, functional requirements, and precise state acceptance criteria. | **High** - Converts functional specifications into the final production app. |
+| **Data Engineer / Architect** | Internal | Needs clean, structured API schemas from third-party aggregators (Apple HealthKit, Renpho Bluetooth/Cloud). Concerned with data normalization and token validation stability. | **High** - Responsible for the success of the Inverse Data Model. |
+| **Full-Stack Developer** | Internal | Demands clear, unambiguous User Stories, functional requirements, and precise mathematical rules for the Rebound Engine state machine and closed-loop macro-shifting logic. | **High** - Converts functional specifications into the final production app. |
 | **Product Manager (PM)** | Internal | Focuses on timeline, premium conversion rates, user churn metrics, and competitive differentiation in the Belgian market. | **High** - Signs off on Scope and MVP prioritization boundaries. |
 | **The Hardcore Athlete** | External | Demands zero friction, extreme precision, rapid data entry, and proactive, non-generic coaching insights. | **Critical** - The ultimate target user whose adoption dictates market success. |
 
 ---
 
-## 2. End-User Personas
-To ensure product features directly solve real user pain points, the following personas represent the core athletic target market in Brussels and Wallonia.
+## 2. End-User Personas (The Athletic Ecosystem)
 
-### 🏋️‍♂️ Persona 1: The Corporate Competitor (Brussels)
-*   **Name:** Alexandre "Alex" Dubois
-*   **Age:** 31 | **Location:** Ixelles, Brussels (Bilingual Context)
-*   **Occupation:** Senior Management Consultant (High Stress, High Income)
-*   **Profile:** Competitive Men's Physique amateur athlete. Trains 5-6 times a week at a premium gym in Brussels. 
-*   **Frustrations & Pain Points:**
-    *   **Decision Fatigue:** Spends 4 hours every Sunday trying to map out his macros and meals against an erratic corporate travel schedule.
-    *   **App Fatigue:** Uses a spreadsheet to cross-reference his daily weight from his Renpho scale with historical logs from MyFitnessPal.
-    *   **Social/Business Dining:** Struggles to adjust his fueling plan when corporate lunches require him to eat out in Brussels without destroying his competition timeline.
-*   **How RecompRatio Solves It:** The **5x5 Curated Food Matrix** automatically plans his meals ahead of time, adjusting his carb targets dynamically based on whether he has an intense evening leg session or a rest day.
-
-### 🏃‍♀️ Persona 2: The Data-Driven Powerlifter (Wallonia)
-*   **Name:** Chloé Mertens
-*   **Age:** 27 | **Location:** Liège, Wallonia
-*   **Occupation:** Medical Lab Technician (Shift Work)
-*   **Profile:** Competitive Powerlifter aiming to drop a weight class (from -76kg to -69kg) while preserving maximum skeletal muscle mass and explosive power.
-*   **Frustrations & Pain Points:**
-    *   **Scale Obsession Panic:** Traditional apps tell her she is failing when her weight plateaus, ignoring the fact that her lean mass is increasing.
-    *   **Local Food Friction:** Standard tracking apps lack accurate data for everyday Belgian supermarket products from **Colruyt** or **Delhaize**, leading to manual logging errors during night shifts.
-    *   **NEAT Crashes:** Due to exhausting shift patterns, her spontaneous activity (NEAT) drops drastically on certain days, which standard apps completely fail to catch.
-*   **How RecompRatio Solves It:** The **Inverse Data Engine** tracks her raw Skeletal Muscle Mass trends via her smart scale, keeping her motivated through scale plateaus. The **Habit Guardrails** warn her via proactive alerts when her activity levels drop during shift changes.
-
-### 🏋️‍♂️ Featured Persona: The "Stuck Athlete"
-*   **Name:** Thomas De Smet
-*   **Age:** 29 | **Location:** Antwerp, Belgium
+### 🏋️‍♂️ Persona 1: The "Stuck Athlete" (Antwerp)
+*   **Name:** Thomas De Smet | **Age:** 29 | **Location:** Antwerp, Belgium
 *   **Occupation:** Software Project Manager
-*   **Profile:** Experienced Functional Fitness / Strength Athlete (5+ years lifting)
+*   **Athletic Archetype:** Experienced Functional Fitness / Strength Athlete (5+ years lifting)
 *   **Current Metrics:** 88 kg | 20% Body Fat | 178 cm
 *   **Target Metric:** 82 kg | 15% Body Fat
 *   **Target Timeline:** 12 Weeks (Strict Competition / Summer Deadline)
-*   **Psychographic Profile & Mindset**
-    *  Thomas is highly disciplined, data-driven, and intense. He trains 4–5 times a week at Basic-Fit, tracks his steps religiously, and monitors his weight daily on his Renpho scale. Despite this effort, he has been stuck at 20% body fat for months. He feels like he is doing everything right, leading to immense psychological burnout and the creeping belief that his metabolism is "broken."
+*   **Core Friction:** **Friction 2.1 (Weekend NEAT Collapse & Consistency Whiplash).** Perfect from Monday to Thursday, but weekend social habits and collapse of job-related movement erase his net calorie deficit.
+*   **RecompRatio Intervention:** The **Weekend Shield & Rebound Protocol** enforces a mathematical recovery plan (e.g., LISS injections or Calorie Shaving) within 72 hours of a Monday morning spike.
 
-*   **Blind Spots & Frictions**
-    *   **Hidden Caloric Surplus:** While Thomas logs his main meals in MyFitnessPal, he falls victim to "tracker fatigue." He neglects to log weekend sauces, cooking oils, corporate snacks, or liquid calories during social outings. He eats in a caloric surplus without realizing it.
-    *   **Consistency Whiplash (The Weekend Reset):** He executes his plan perfectly from Monday to Thursday. However, due to mid-week dietary restrictions and massive weekend lifestyle shifts (Belgian social/beer culture, eating out, and family gatherings), he overreaches.
-    *   **The Weekend NEAT Collapse:** When Thomas isn't commuting or pacing at his project management job, his active movement (NEAT) completely collapses. He sits more, moves less, but consumes denser, unlogged calories—effectively erasing his entire Monday-to-Thursday deficit in less than 48 hours.
-    *   **Data Fragmentation:** His step count is in Apple Health, his weight is in Renpho, and his estimated calories are in MyFitnessPal. Because nothing connects these into a single dashboard, he cannot see that his weekend activity drops drastically while his calories spike. He is forced to act as his own data scientist.
+---
 
-*   **Core Pain Points (The "Why" He Needs RecompRatio)**
-    *  **Log Exhaustion:** He is tired of scanning barcodes, searching massive crowd-sourced databases, and guessing macro entries for every meal.
-    *  **Mainstream App Panic:** His current tracking app tells him to eat fewer calories every time his scale weight plateaus, ignoring the fact that he is trying to retain his hard-earned skeletal muscle mass.
-    *  **The Friday Pivot:** He lacks a structured, automated plan for the weekend that accounts for lower gym activity and higher social temptation.
-    *  **No Accountability for Deviations:** When he slips up on a Saturday night, mainstream apps offer no tactical guidance on how to fix it, leading to a "screw it, I'll start over next Monday" spiral.
+### 🏃‍♀️ Persona 2: The "Overwhelmed Optimizer" (Ghent)
+*   **Name:** Sarah Peeters | **Age:** 31 | **Location:** Ghent, Belgium
+*   **Occupation:** Corporate Lawyer
+*   **Athletic Archetype:** Competitive Hybrid Athlete / Powerlifter (4+ years serious training)
+*   **Current Metrics:** 67 kg | 24% Body Fat | 165 cm
+*   **Target Metric:** 62 kg | 19% Body Fat
+*   **Target Timeline:** 10 Weeks (Summer Powerlifting Meet / Weight Class Cut)
+*   **Core Friction:** **Friction 2.3 (Siloed Workout Planning & Fueling).** Massive cognitive overhead trying to manually adjust macro swings between high-intensity squat days and absolute rest days using spreadsheets.
+*   **RecompRatio Intervention:** The **Closed-Loop Nutrition & Performance Automation** engine automatically cycles her 5x5 Matrix options (high carb vs. high fat) based on her registered workout calendar while respecting her lactose intolerance.
 
-*   **How RecompRatio Solves Thomas's Problem**
-    *   **Eliminating the Hidden Surplus:** Instead of logging food reactively, the **5x5 Curated Meal Matrix** provides 5 pre-calculated choices per slot. He simply picks a meal profile, dropping the tracking margin for error to zero.
-    *   **Automated Correction:** Instead of telling him to starve himself after a weekend surplus, the app activates the **Weekend Shield & Rebound Protocol**. It presents him with 3 algorithmic, muscle-preserving choices (Calorie Banking, LISS cardio injections, or Intermittent Fasting window shifts) to erase the calorie debt within a 72-hour window.
-    *   **Unified Dashboard:** Aggregates Renpho data and Apple Health steps to visually highlight exactly where his NEAT collapses relative to his weight fluctuations.
+---
+
+### 👔 Persona 3: The Corporate Competitor (Brussels)
+*   **Name:** Alexandre "Alex" Dubois | **Age:** 34 | **Location:** Ixelles, Brussels
+*   **Occupation:** Senior Strategy Consultant (High Income, 60+ hour work weeks)
+*   **Athletic Archetype:** Competitive Men's Physique Amateur
+*   **Current Metrics:** 84 kg | 14% Body Fat | 182 cm
+*   **Target Metric:** 80 kg | 9% Body Fat (Stage Ready)
+*   **Target Timeline:** 12 Weeks (NCOBB Belgium Championship)
+*   **Core Friction:** **Friction 2.2 (Tracker Fatigue & Chaotic Business Dining).** Alex is constantly traveling between client sites and attending high-end business dinners in Brussels. He suffers from acute tracker exhaustion; he does not have the time to scan items, weigh catered food, or hunt through unverified crowd-sourced databases.
+*   **RecompRatio Intervention:** The **5x5 Curated Food Matrix** eliminates tracking entirely. Alex selects pre-vetted, high-protein meal templates that fit premium business-lunch profiles. If a corporate dinner causes an unlogged surplus, the engine activates the **Strategic Intermittent Fasting (16:8) Window** the next day to compress his eating schedule seamlessly.
+
+---
+
+### 🧪 Persona 4: The Data-Driven Bodybuilder (Liège)
+*   **Name:** Maxime "Max" Laurent | **Age:** 26 | **Location:** Liège, Wallonia
+*   **Occupation:** Biopharmaceutical Data Analyst
+*   **Athletic Archetype:** Hardcore Natural Bodybuilder / Hypertrophy Purist
+*   **Current Metrics:** 92 kg | 16% Body Fat | 180 cm
+*   **Target Metric:** 88 kg | 11% Body Fat
+*   **Target Timeline:** 8 Weeks (Photo Shoot Deadline)
+*   **Core Friction:** **Friction 2.4 (Surface-Level Metric Blindness).** Max despises traditional fitness apps because they treat weight loss linearly. When his scale weight plateaus, mainstream apps automatically command him to drop calories, which starves his lean tissue. He needs a system that isolates fluid shifts from true tissue degradation.
+*   **RecompRatio Intervention:** Max utilizes the **Inverse Data Engine** to pull deep bio-impedance data metrics (Skeletal Muscle Mass, Visceral Fat, Body Fat %) directly from his Renpho scale. The app maps his 7-day moving tissue trend line instead of raw weight, proving his composition is changing even when the scale is flat, preserving his lifting performance.
+
+---
+
+### 🎓 Persona 5: The "8-to-17" Shredded Student (Leuven)
+*   **Name:** Daan Martens | **Age:** 21 | **Location:** Leuven, Flanders
+*   **Occupation:** University Student (Engineering Faculty, KU Leuven)
+*   **Athletic Archetype:** Budget-Constrained Aesthetic/Shredded Athlete
+*   **Current Metrics:** 75 kg | 15% Body Fat | 175 cm
+*   **Target Metric:** 71 kg | 10% Body Fat (Summer Festival Season Target)
+*   **Target Timeline:** 10 Weeks (Strict Deadline matching end-of-exams)
+*   **Core Friction:** **Friction 2.2 & 2.1 (Budgetary Food Choices & Erratic Study Routine NEAT).** Daan lives on a strict student budget shopping entirely at **Colruyt or Aldi**. Traditional apps suggest expensive meal plans. Additionally, during exam blocks, his active movement (NEAT) plummets to near zero as he sits in the library for 9 hours straight, completely destroying his deficit.
+*   **RecompRatio Intervention:** The **Performance Automation Engine** builds his 5x5 Food Matrix utilizing hyper-localized, cost-effective Belgian grocery staples (e.g., skyr, frozen lean proteins, oats). When his exam schedule causes a NEAT collapse, the **Habit Guardrails** algorithm (Rule **BR-GDR-001**) triggers a Friday warning: *"Daan, library sitting detected. Your step baseline is adjusted to 13,000 steps tonight to maintain your deficit window without requiring you to cut food budget."*
+
+---
+
+### 🛡️ Persona 6: The Post-Meet Preserver (Namur)
+*   **Name:** Julien Fontaine | **Age:** 33 | **Location:** Namur, Wallonia
+*   **Occupation:** Physiotherapist
+*   **Athletic Archetype:** Elite Powerlifter / Physique Competitor in Maintenance Phase
+*   **Current Metrics:** 83 kg | 10% Body Fat | 176 cm (Fresh off Competition Completion)
+*   **Target Metric:** 84 kg | 11% Body Fat (Strict Physique/Strength Maintenance)
+*   **Target Timeline:** Open-ended (Long-Term Behavioral Holding Pattern)
+*   **Core Friction:** **Friction 2.4 & 2.2 (The Post-Competition Rebound Spiral).** After achieving a peak physical milestone, Julien faces massive psychological burnout from intense tracking. Mainstream apps have no holding mechanics—they either push for constant weight loss or force an aggressive bulk. Without structured guardrails, he faces the classic post-meet binge spiral, gaining 5kg of pure fat in weeks due to uncalculated fluid and lifestyle reversals.
+*   **RecompRatio Intervention:** RecompRatio switches its algorithmic state machine from Deficit Mode to **The Preservation Engine**. It anchors his 5x5 Matrix to dynamic maintenance calories. If his Renpho scale detects an exponential rise in fat mass (>1.5% in 48 hours), the **Rebound Protocol** intercepts him passively, scaling up his baseline Apple Health NEAT targets to dissipate the post-competition metabolic surplus while allowing him to step away from strict food tracking.
+
