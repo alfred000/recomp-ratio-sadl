@@ -267,3 +267,28 @@ This document establishes the definitive, domain-driven capability architecture 
 ---
 
 ### 🏆 DM-10: Gamification Engine Domain
+
+---
+
+### 📓 DM-11: Journal Domain
+**Domain Focus:** System redundancy, structural validation boundaries, qualitative context gathering, and user interaction manual fail-safes. Protects data continuity when hardware sensors, power states, or third-party APIs fail.
+
+#### L2-TTC: "Tick-to-Commit" & Core Intake Logging
+*   **L3-TTC-001 (Keyword Lookup Food Search Logger):** Provides lightning-fast keyword lookups against the curated food catalog, filtering results to present verified matches and saving entries directly into designated meal slots (Breakfast, Lunch, Dinner, Snacks).
+*   **L3-TTC-002 (Cross-Date Meal History Duplicator):** Coordinates quick-copy shortcuts ("Copy To" / "Copy From") to mirror a structured combination of food items or entire macro blocks from a previous date directly onto today's list.
+*   **L3-TTC-003 (Day Finalizer & Forecast Trigger):** Processes the "Complete Journal" confirmation action, executing system validations to verify logging completeness before triggering a predictive 5-week body weight simulation projection.
+
+#### L2-UFB: Universal Manual Fallback Services
+*   **L3-UFB-001 (Manual Sensor Fallback Weight Recorder):** Deploys isolated text input overrides for typing body weight metrics manually when smart scale sensors or cloud hook webhooks fail.
+*   **L3-UFB-002 (Manual Activity Output Step Estimator):** Accepts manual step estimation entries to preserve energy expenditure accuracy for users whose wearable devices are missing, uncharged, or unsynced.
+*   **L3-UFB-003 (Ongoing Unfinished Snippet Auto-Saver):** Monitors uncommitted text inputs and periodically caches draft string matrices to local encrypted memory, ensuring total data survival if background operating systems force-close the app app.
+
+#### L2-QLT: Qualitative Context & Annotation Gathering
+*   **L3-QLT-001 (Subjective Sleep & Energy Slider):** Captures manual ratings via 1-5 slider intervals for subjective sleep latency and daily energy levels to add essential user context to raw telemetry lines.
+*   **L3-QLT-002 (Qualitative Sentiment Badge Processor):** Renders a selectable array of emotional state metadata badges (e.g., Stressed, Energized, Anxious, Rested) to flag psychological wellness bounds alongside physiological metrics.
+*   **L3-QLT-003 (Free-Text Training Annotation Canvas):** Opens an un+constrained text canvas field allowing athletes to record unstructured contextual notes, gym performance observations, injury symptoms, or lifestyle barriers.
+
+#### L2-JED: Journal Editing, Purging & Calendar Previews
+*   **L3-JED-001 (Historical Journal Entry Field Modifier):** Queries historical records for custom calendar dates, pushing saved attributes back into editable state interfaces to commit verified field modifications.
+*   **L3-JED-002 (Single-Day Record Purger & Cache Resetter):** Executes a targeted database deletion command on a single day's records, wiping all entries and resetting qualitative indices back to baseline defaults.
+*   **L3-JED-003 (Calendar-Linked Input Preview Generator):** Renders an interactive historical summary grid layout, letting users see at a glance exactly which past dates contain saved logs, text journals, or qualitative annotations.
