@@ -104,3 +104,36 @@ This document establishes the definitive, domain-driven capability architecture 
     *   *L3-SIG-003 (Spurious Sensor Noise Filter):* Applies a rolling median filter to incoming biometric streams to discard impossible spikes before writing data to storage.
     *   *L3-SIG-004 (Core Fallback Engine Trigger):* Intercepts the system state when a wearable signal drops midway through tracking and calls the Journal domain to spin up manual entry cards.
     *   *L3-SIG-005 (Asynchronous Sync Reconciliation Engine):* Background batch reconciliation process to merge locally cached historical steps and weight logs with the cloud database without duplicates.
+
+---
+
+### 🧠 DM-4: Intelligence & Insights Domain
+**Domain Focus:** Virtual intelligence execution, predictive pattern-mining, biological state processing, and mathematical insight generation. Combines data-driven retrospective analysis with prospective metabolic simulations.
+
+#### L2-ANL: Retrospective Analytics Engine
+*   **L3-ANL-001 (Multi-Domain Tracking Integrity Auditor):** Reviews active database tables across tracking modules (Nutrition, Habits, Body Composition) to confirm if logging density satisfies minimum confidence thresholds required for insight generation.
+*   **L3-ANL-002 (Behavioral Anomaly & Variance Miner):** Scans historical logs to identify structural lifestyle correlations and variance triggers (e.g., flagging a statistically significant drop in sleep duration following a late-night high-sodium caloric surplus).
+*   **L3-ANL-003 (Weekly Caloric Balance Sheet Aggregator):** Aggregates 7 rolling days of net nutrition intake versus cumulative active exercise energy expenditure to formulate a clean, structural balance sheet showing the exact weekly deficit/surplus debt.
+*   **L3-ANL-004 (7-Day Weight Exponential Moving Average Calculator):** Applies a 7-day Exponential Moving Average (EMA) mathematical formula to raw scale inputs, smoothing out daily hydration noise and sodium-driven fluid weight spikes on visual charts.
+*   **L3-ANL-005 (Multi-Week Comparative Volume Compiler):** Compiles completed gym logging tables across historical ranges to structure bar chart vectors tracking cumulative volume over time.
+*   **L3-ANL-006 (Time-Series Nutrition Intake Grouper):** Manages calendar date filtering constraints (Week, Month, Year) to organize daily raw macronutrient tracking sets into coherent time-series aggregations.
+*   **L3-ANL-007 (Behavioral Compliance Threshold Auditor):** Evaluates multi-week habit tracking records to compute absolute user consistency and compliance scores, explicitly highlighting where adherence parameters are slipping or strengthening.
+*   **L3-ANL-008 (Dual-Axis Biometric Correlation Mapper):** Correlates divergent variables onto a single dual-axis matrix (e.g., Sleep Duration mapped against Calorie Intake) to assist the athlete in visually locating non-obvious performance limiters.
+
+#### L2-SIM: Prospective Simulation & Forecasting Engine
+*   **L3-SIM-001 (Metabolic Budget Target Recommender):** Programmatically compares actual physical rate-of-change velocities against strict target timelines to formulate optimized baseline modifications for daily calorie and macronutrient budgets.
+*   **L3-SIM-002 (Metabolic Predictive Projection Service):** Routes current lean body mass configurations, active deficits, and timeline constraints through isolated thermodynamic metabolic equations to output high-accuracy physical body composition projections.
+*   **L3-SIM-003 (Interactive Recomposition Prediction Slider Handler):** Manages backend math calculations for interactive predictive UI widgets, letting users modify hypothetical calorie/step limits to immediately visualize future lean mass-to-fat ratio drift parameters.
+*   **L3-SIM-004 (13-Core Body Composition Calculator):** Consumes raw scale mass and bioelectrical impedance (BIA) resistance values from DM-3, passing them through initialized biological profiles (age, height, sex) to instantly calculate BMI, Body Fat %, Muscle Mass, Visceral Fat, and Metabolic Age.
+
+#### L2-COA: Dynamic Coaching & Notification Delivery
+*   **L3-COA-001 (Personalized Coach Insight Generator):** Synthesizes structural findings from the Analytics Engine with logical guidance templates to generate custom, context-aware text advice cards served up to DM-2.
+*   **L3-COA-002 (Nutrient Deficiency & Optimization Alerter):** Flags micro or macronutrient deficiency vectors across logging records and cross-references them with the internal food domain to output optimal food alternative recommendations.
+*   **L3-COA-003 (Adaptive Workout Recovery Scale Service):** Evaluates depressed sleep scores, extended fasting windows, or depressed heart rate variability (HRV) indices to dynamically generate downscaled training volume recommendations for active workout sessions.
+*   **L3-COA-004 (High-Urgency Lifestyle Intervention Queue):** Monitored by the Notification Service; intercepts dangerous biological combinations (e.g., severe chronic caloric deprivation mixed with excessive training volumes) to force high-urgency recovery notifications.
+*   **L3-COA-005 (Stale Coaching Insight Invalidator):** Programmatically purges outdated, active advice cards from cache structures the moment a user updates their core roadmap configuration or targets, preventing legacy guidance bleed.
+
+---
+
+### 🎯 DM-5: Objectives & Execution Domain
+*(Next in sequence, awaiting your capability mapping...)*
