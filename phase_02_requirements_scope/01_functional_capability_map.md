@@ -166,3 +166,33 @@ This document establishes the definitive, domain-driven capability architecture 
 ---
 
 ### 🥗 DM-6: Nutrition & Integrated Food Domain
+**Domain Focus:** Energy Intake infrastructure management. Governs relational food data catalogs, structural recipe inheritance, batch ingredient mathematics, and complex entry grouping mechanics.
+
+#### L2-DB: Internal Repository & Index Search Services
+*   **L3-DB-001 (Keyword Lookup Global Search Engine):** Queries remote cloud and local food dictionary indices using string keywords, returning filtered matching product arrays categorized by localized search relevance.
+*   **L3-DB-002 (Public Database Personal Favorite Flag):** Establishes an explicit relational data link between the user account and verified global food items, forcing marked selections to prioritize at the apex of search index caches.
+*   **L3-DB-003 (Daily Cumulative Macro Balance Engine):** Totals real-time calorie, carbohydrate, fat, and protein inputs from active meal logs to update downstream balance indicators.
+*   **L3-DB-004 (Interconnected Meal Proportion Configurator):** Allows configuring structural percentage boundaries across distinct eating windows (e.g., maintaining Breakfast thresholds to a strict 20% limit of daily caloric budget constraints).
+*   **L3-DB-005 (Excessive Micronutrient Guardrail Monitor):** Scans daily log logs against security thresholds (e.g., sodium ceilings, sugar limits), broadcasting high-urgency notifications if values breach safe parameters.
+
+#### L2-CFM: Custom Food Library Management
+*   **L3-CFM-001 (Custom Single-Item Food Creator):** Writes a brand-new, unlisted food item into the user's private schema database library based on explicit parameters: product name, brand, reference serving scale mass, calories, and mandatory macronutrient breakdowns.
+*   **L3-CFM-002 (Custom Food Profile Modifier):** Updates nutritional values or serving metrics of an existing custom food item; cascades alterations onto future journal choices while preserving legacy tracking timelines.
+
+#### L2-MMG: Meal Management & Diary Grouping
+*   **L3-MMG-001 (Food Entry Slot Binder):** Binds selected food identifiers and corresponding serving scale multipliers to specific diary slot indices (Breakfast, Lunch, Dinner, Snack) for a specified calendar timestamp.
+*   **L3-MMG-002 (Diary Slot Reusable Meal Packager):** Groups multiple discrete entries currently logged within a food diary slot and packages them as a single combined shortcut asset (e.g., "Standard Breakfast") for rapid injection later.
+*   **L3-MMG-003 (Reusable Meal Layout Purger):** Deletes saved meal layout shortcuts from the user library without modifying or corrupting past database journal rows where that shortcut was previously used.
+*   **L3-MMG-004 (Historical Meal Block Duplicator):** Clones a historical collection of diary slot rows from a past date directly into today's timeline grid to minimize data logging exhaustion.
+*   **L3-MMG-005 (Manual Quick-Calorie Logging Interface):** Provides a rapid entry override channel to log isolated caloric and macronutrient numbers when an active food choice cannot be found within the curated database.
+
+#### L2-RMG: Recipe Management & Ingredient Mathematics
+*   **L3-RMG-001 (Multi-Ingredient Recipe Container):** Structures an ingredient-based dish by nesting existing database items into a master recipe list, calculating absolute total batch macronutrients divided by a specified serving denominator.
+*   **L3-RMG-002 (Dynamic Cooked-Batch Weight Simulation Engine):** Executes a mathematical aggregation of raw-to-cooked item transformations, calculating precise macro distributions per gram of a cooked batch matrix.
+*   **L3-RMG-003 (Active Recipe Quantity Calibrator):** Modifies ingredient quantities, adds alternative sub-components, or re-scales serving denominators within a saved recipe container, automatically executing mass recalculation rules.
+*   **L3-RMG-004 (Polymorphic Multi-Level Recipe Nester):** Enables nesting an existing custom recipe (e.g., Homemade Tomato Sauce) as a fractional ingredient inside a larger recipe container (e.g., Homemade Lasagna) while maintaining proper data inheritance and calculations.
+*   **L3-RMG-005 (Recipe Diary Decompressor Shortcut):** Unpacks a custom recipe down into its constituent atomic sub-ingredients straight into the Food Diary layout as individual lines, letting users tweak or change independent portions on the fly.
+
+---
+
+### 🏋️‍♂️ DM-7: Workout Tracking Domain
