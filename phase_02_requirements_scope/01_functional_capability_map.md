@@ -267,6 +267,18 @@ This document establishes the definitive, domain-driven capability architecture 
 ---
 
 ### 🏆 DM-10: Gamification Engine Domain
+**Domain Focus:** Asynchronous engagement orchestration and behavioral reinforcement. Leverages an event-driven architecture to intercept successful logging states across tracking modules, calculating user experience points (XP), evaluating level-up progression thresholds, and deploying celebratory visual layers without blocking core database threads.
+
+#### L2-XP: Progression & XP Engine
+*   **L3-XP-001 (Asynchronous Event Validation Listener):** Runs background event listeners across the application environment to intercept successful tracking operations (e.g., completing a workout, saving a food diary entry, closing a fasting window) to immediately calculate and award corresponding Experience Points (XP) to the active user profile schema.
+*   **L3-XP-002 (Multi-Module XP Apportioner):** Aggregates cross-functional logging completion tokens from disjointed sub-modules (Journal logs, completed gym session arrays) to compute unified, multi-module behavioral XP yields.
+*   **L3-XP-003 (Level-Up Progress Threshold Evaluator):** Evaluates cumulative user XP balances against scaled algorithmic progression metrics, programmatically triggering level updates, state transitions, and feature unlocks the exact moment an athlete crosses a designated milestone scale.
+*   **L3-XP-004 (Streak Bonus Multiplier Service):** Continuously queries habit and compliance streak counters managed by DM-8 to automatically compute and apply bonus XP multipliers when core consistency milestones (e.g., a perfect 7-day habit target adherence loop) are verified.
+
+#### L2-ACH: Achievement Rows & Interface Orchestration
+*   **L3-ACH-001 (Historical Achievement Rows Auditor):** Scans historical tracking timelines and database entries via background batch processing to unlock specific, long-term consistency badges (e.g., "Logged 8 Glasses of Water for 14 Days Straight" or "Logged Nutrition for 30 Straight Days") when cumulative criteria benchmarks are met.
+*   **L3-ACH-002 (Daily Challenge Matrix Controller):** Operates an automated midnight cron scheduler to refresh temporary fitness challenge matrix checklists, systematically clearing current progress trackers while archiving completed challenge structures to the user's historical achievement profile.
+*   **L3-ACH-003 (Interactive Celebratory Overlay Trigger):** Commands front-end layout controllers to halt standard rendering cycles and launch full-screen, high-fidelity immersive celebratory animation overlays across the application UI whenever a major level-up or milestone badge completion event is broadcast by the engine.
 
 ---
 
