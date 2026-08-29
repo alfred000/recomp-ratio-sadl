@@ -215,3 +215,23 @@ This document establishes the definitive, domain-driven capability architecture 
 ---
 
 ### 👣 DM-8: Behavioral Tracking Domain
+**Domain Focus:** Non-exercise lifestyle habit tracking, active calorie control intervals, and recovery routine validation. Collects and quantifies recurring daily routines to calculate behavioral consistency and isolate lifestyle variances.
+
+#### L2-HAB: Lifestyle Habit & Routine Tracker
+*   **L3-HAB-001 (Core Daily Habit Initializer):** Captures user-defined configuration preferences from DM-1 to establish and pin recurring daily behavioral checklists (e.g., fluid intake parameters, meditation windows, target sleep thresholds).
+*   **L3-HAB-002 (Quick-Check Routine Progress Toggle):** Renders high-responsiveness home screen interface triggers enabling immediate check-off actions for active routine cards, instantly updating the underlying daily completion scores.
+*   **L3-HAB-003 (Structured Sleep Window Bounder):** Configures absolute user-defined target bedtimes and wake times, initializing background calculation arrays to evaluate week-over-week circadian consistency.
+
+#### L2-FST: Time-Restricted Feeding & Fasting Engine
+*   **L3-FST-001 (Intermittent Fasting Interval Countdown Controller):** Commands customizable fasting and eating window configurations (e.g., 16:8, OMAD), launching local countdown notification threads tracking exact hours and minutes remaining within the target ingestion bracket.
+
+#### L2-BHA: Retrospective Behavioral Adherence Analytics
+*   **L3-BHA-001 (Cumulative Weekly Adherence Success Calculator):** Queries historical habit logs via the Analytics Engine to compile total routine task executions across a rolling 7-day scale, outputting absolute percentage-based behavioral consistency profiles.
+*   **L3-BHA-002 (Consecutive Habit Completion Streak Engine):** Runs background logic arrays tracking consecutive daily compliance records for discrete habit parameters, projecting dynamic visual progress indicators onto user dashboards.
+*   **L3-BHA-003 (Accountability Benchmark Reminder Dispatcher):** Interfaces with the Notification Service to evaluate pending habit rows as daily cutoffs approach, firing localized alert reminders for outstanding checklist tasks.
+*   **L3-BHA-004 (Habit-to-Biometric Correlation Matrix Logger):** Passes aggregated daily habit tracking data frames to DM-4 to mathematically identify if completing specific non-exercise behaviors directly maps to accelerated body composition trajectory optimization.
+
+---
+
+### 📊 DM-9: Progress & Bio-Analytics Domain
+*(Next in sequence, awaiting your capability mapping...)*
