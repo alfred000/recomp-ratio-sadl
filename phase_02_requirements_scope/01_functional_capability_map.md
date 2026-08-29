@@ -63,6 +63,46 @@ This document establishes the definitive, domain-driven capability architecture 
 
 ---
 
-### 📡 DM-2: Telemetry Ingestion Domain
-*(Rest of DM-2 remains unchanged as per previous layout, waiting for your next injection...)*
+### 🎛️ DM-2: Inverse Data Ingestion Domain (The Centralized Daily Hub Dashboard)
+**Domain Focus:** Real-time user-facing visualization and layout orchestration. Acts as a unified reactive engine that consumes and aggregates metrics across all feature domains to present a single source of truth dashboard.
+
+#### L2-BAL: Energy & Macronutrient Balance Orchestration
+*   **L3-BAL-001 (Calorie & Macro Balances Viewer):** Calculates and displays remaining daily calories alongside dynamic carbohydrate, fat, and protein gauges based on real-time tracking data.
+*   **L3-BAL-002 (Calorie Netting & Exercise Compensation Engine):** Operates a live, reactive calculation module on the main dashboard to handle the "Earn Back" logic using the following tracking equation: `Calories Remaining = Daily Goal - Food Consumed + Exercise Burn`.
+*   **L3-BAL-003 (Real-Time Macro Gram Breakdown Display):** Renders read-only progress bars showing current daily intake grams for Carbs, Fats, and Proteins directly against active targets determined by DM-5.
+*   **L3-BAL-004 (Premium Nutrient View Switcher):** Intercepts profile authorization states to allow Premium tier athletes to toggle macro cards between absolute grams, relative percentages, or targeted display profiles (e.g., Carb Conscious, Heart Healthy).
+
+#### L2-VNB: Visual Analytics & Biometric Widgets
+*   **L3-VNB-001 (Dynamic Sparkline Graph Embed):** Renders a lean, non-interactive sparkline graph directly on the home screen view displaying a rolling 7-day trend of body weight data points.
+*   **L3-VNB-002 (Weight Trend Delta Indicator):** Computes the mathematical variance between today's weight and the starting baseline or ultimate target weight, outputting a prominent `+ / -` data widget on the main banner.
+*   **L3-VNB-003 (Biometric Card Color-Code Engine):** Evaluates incoming body composition and scale readings against standardized WHO health indices to dynamically shift dashboard UI accents (Green = Normal, Yellow = Elevated, Red = Critical/Severe).
+
+#### L2-DSY: Telemetry Sync, Timers & Coach Feeds
+*   **L3-DSY-001 (Hardware Connection Status Reflector):** Reads live states from background synchronization daemons to project real-time connectivity identifiers (e.g., "Watch Connected," "Syncing Scale...") onto the UI shell.
+*   **L3-DSY-002 (Running Fasting Countdown Display):** Fetches the active time-restricted feeding state from DM-8 to operate a live, read-only countdown clock showing hours and minutes remaining in the fasting/eating block.
+*   **L3-DSY-003 (Virtual Coach Highlight Banner):** Queries top-ranked algorithmic alert logs from DM-4 to dynamically project high-priority behavioral insight cards at the apex of the home screen feed.
+
+#### L2-INT: Dashboard Interactivity & Fallback Actions
+*   **L3-INT-001 (App Foreground Auto-Refresh Controller):** Detects when the application transitions from a suspended state to the active device OS foreground, immediately firing asynchronous read requests to reload all UI dashboard blocks.
+*   **L3-INT-002 (Quick-Add Diagnostic Entry Form):** Provides a high-visibility manual trigger button on the dashboard layout allowing users to instantly type raw weight or body fat data parameters when a smart scale is unavailable.
+*   **L3-INT-003 (Dashboard Athlete Mode Toggle):** Implements a direct setting switch on the dashboard panel to shift background calculation formulas to "Athlete Mode," adjusting how resistance data evaluates dense muscle tissue.
+*   **L3-INT-004 (Wearable Ingestion Cluster Synchronization):** Interacts with integration pipelines to cleanly display ingested steps, sleep cycles, macros, and cardio adjustments inside the "Healthy Habits" dashboard cluster.
+
+---
+
+### 📡 DM-3: Telemetry Background Services Domain
+*(Note: Relocated to DM-3 to keep low-level hardware code structures separated from the DM-2 Dashboard display layers)*
+**Domain Focus:** Automated background data tracking, low-latency hardware signal processing, stream filtering, and API connectivity.
+*   **L2-API: Wearable & Aggregator Background Workers**
+    *   *L3-API-001 (Background Step Poller):* Fetch updated daily step metrics from native OS Health Vaults every 15 minutes.
+    *   *L3-API-002 (Continuous Heart Rate Streamer):* Ingests streaming heart rate frequencies via native smartwatch API bridges.
+    *   *L3-API-003 (Sleep Waveform Ingestor):* Downloads raw sleep duration, REM, Deep, and Light cycle boundaries upon device connection.
+    *   *L3-API-004 (External Tracker Sync):* Pulls baseline macronutrient summaries from external applications (MyFitnessPal, MacroFactor).
+*   **L2-SIG: Signal Processing & Redundancy Handlers**
+    *   *L3-SIG-001 (Raw BIA Payload Parser):* Extracts raw bioelectrical impedance resistance values from a Bluetooth smart scale payload.
+    *   *L3-SIG-002 (Heartbeat Listener & Connection Monitor):* Marks a wearable connection as "Dropped" if a signal fails for more than 45 seconds.
+    *   *L3-SIG-003 (Spurious Sensor Noise Filter):* Applies a rolling median filter to incoming biometric streams to discard impossible spikes before writing data to storage.
+    *   *L3-SIG-004 (Core Fallback Engine Trigger):* Intercepts the system state when a wearable signal drops midway through tracking and calls the Journal domain to spin up manual entry cards.
+    *   *L3-SIG-005 (Asynchronous Sync Reconciliation Engine):* Background batch reconciliation process to merge locally cached historical steps and weight logs with the cloud database without duplicates.
+Use code with caution.🚀 Bring on the Next Domain Injections!We have successfully locked down DM-1 (Identity & Profile) and DM-2 (Inverse Data Ingestion Dashboard) with extreme technical depth. The system architecture is completely synchronized and beautifully clean.Please send over your list of capabilities for the next domain (such as DM-4: Intelligence & Insights, DM-5: Objectives & Execution, or whichever bucket you wish to detail next). I will keep stitching them into our master architecture framework step-by-step!AI responses may include mistakes. Learn more
 
