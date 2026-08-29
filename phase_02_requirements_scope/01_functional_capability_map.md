@@ -196,3 +196,22 @@ This document establishes the definitive, domain-driven capability architecture 
 ---
 
 ### 🏋️‍♂️ DM-7: Workout Tracking Domain
+**Domain Focus:** Performance monitoring and training split management. Coordinates muscle stimulation, tracks athletic progressive overload vectors, and analyzes structural fatigue distributions to preserve absolute power metrics during a fat-loss restriction phase.
+
+#### L2-RUT: Routine Architecture & Design
+*   **L3-RUT-001 (Multi-Exercise Workout Template Constructor):** Constructs reusable weight-training routine blueprints by querying, ordering, and saving distinct exercise entities selected from the core system database library.
+*   **L3-RUT-002 (Incomplete Workout Session Auto-Saver):** Intercepts active tracking state arrays to continuously cache workout entries locally, preventing data destruction or session loss during background app crashes or unexpected exit events.
+
+#### L2-EXE: Active Session Execution & Interactivity
+*   **L3-EXE-001 (Multiplex Set Performance Logger):** Operates secure input fields within an active workout panel to document exact mass loads, reps performed, and Rate of Perceived Exertion (RPE) tokens for every exercise set.
+*   **L3-EXE-002 (Automated Rest-Window Countdown Timer):** Launches an interactive countdown timer modal immediately upon a user saving a completed training set, coordinating local thread signals to fire haptic feedback alerts when the rest period terminates.
+
+#### L2-WLA: Retrospective Workout Load Analytics
+*   **L3-WLA-001 (Real-Time Progressive Overload Evaluator):** Queries historical exercise profile rows via the Analytics Engine to contrast the active logged set against past personal records, outputting prominent UI target indicators to encourage overload execution.
+*   **L3-WLA-002 (Session Cumulative Volume-Load Calculator):** Computes total lifting tonnage metrics at gym session termination by running a batch aggregation script multiplying cumulative reps by respective mass weight loads across all successfully logged working sets.
+*   **L3-WLA-003 (Functional MET Caloric Expenditure Calculator):** Communicates with the Telemetry (DM-3) stream to combine raw incoming heart rate arrays with exercise specific profile constants, feeding the Simulation Engine to calculate an accurate active Metabolic Equivalent (MET) calorie burn.
+*   **L3-WLA-004 (Multi-Group Muscle Fatigue Indexer):** Cross-references completed workout set matrices against muscle target metadata tags to map local fatigue distributions, providing the user with weekly percentage charts tracking relative volume allocations per muscle region.
+
+---
+
+### 👣 DM-8: Behavioral Tracking Domain
