@@ -136,4 +136,33 @@ This document establishes the definitive, domain-driven capability architecture 
 ---
 
 ### 🎯 DM-5: Objectives & Execution Domain
-*(Next in sequence, awaiting your capability mapping...)*
+**Domain Focus:** Strategy formulation, thermodynamic roadmap calculations, safety validation, and multi-variant caloric scheduling. Converts long-term physical targets into strict daily action plans.
+
+#### L2-TDE: Dynamic Metabolic Budgeting & Scaling
+*   **L3-TDE-001 (Dynamic Energy Expenditure Estimator):** Processes biological attributes (Current Weight, Height, Age, Sex, Activity Multiplier) from DM-1 through integrated metabolic calculation scripts (e.g., Harris-Benedict, Mifflin-St Jeor) to generate a baseline daily Total Daily Energy Expenditure (TDEE).
+*   **L3-TDE-002 (Weight Velocity Trajectory Scaler):** Maps preferred weekly progress trajectories (e.g., lose 0.5 kg or 1 lb per week) to mathematical calorie adjustments based on thermodynamic constants (e.g., subtracting exactly 500 kcal/day for a 1 lb/week fat loss target).
+*   **L3-TDE-003 (Biological Safety Threshold Enforcer):** Validates configuration entries against physiological floors (hard limit of 1,200 kcal/day for biological females, 1,500 kcal/day for biological males; max weekly velocity cap of 2 lbs or 1 kg per week), triggering system exceptions to block non-compliant setups.
+*   **L3-TDE-004 (Interdependent Macronutrient Ratio Calculator):** Enforces a strict 100% total verification rule across macronutrient percentage sliders; locks configuration saves if sums mismatch. Upgrades to absolute absolute gram allocation mapping for Premium tier athletes.
+
+#### L2-SCH: Multi-Variant Dynamic Scheduling
+*   **L3-SCH-001 (Day-of-the-Week Metric Cycler):** Tracks calendar day states to let users override global baselines with independent calorie/macro caps for custom dates, enabling high energy targets on heavy lifting days and low targets on rest days without manual daily updates.
+*   **L3-SCH-002 (The 2-Free-Meals Allocation Engine):** Programmatically schedules and tracks exactly two calculated weekly free meals, balancing the localized surplus anomalies within the broader 12-week net deficit ledger.
+
+#### L2-TRG: Target Profiles & Horizon Modeling
+*   **L3-TRG-001 (Long-Term Absolute Weight Configurator):** Captures ultimate target body mass values, subjecting inputs to biological safety criteria before saving to storage layers.
+*   **L3-TRG-002 (Target Composition Benchmark Handler):** Processes desired body fat percentage configurations to compute lean tissue mass goals and determine required change vectors.
+*   **L3-TRG-003 (Goal Completion Horizon Predictor):** Consumes actual progress speeds and remaining target distances to calculate estimated target achievement dates via the Analytics Engine.
+*   **L3-TRG-004 (Status Transition Maintenance Protocol):** Detects weight goal completion and prompts the user to migrate their account state to "Maintenance Mode," automatically re-balancing calorie settings to match calculated TDEE.
+*   **L3-TRG-005 (Cross-Domain Goal Changer Cascade):** Instantly broadcasts updated target benchmarks to all connected tracking layers (Nutrition, Workouts, Habits) upon core roadmap reconfigurations.
+
+#### L2-PRG: Analytics Progress Ingestion & Triggers
+*   **L3-PRG-001 (Absolute Total Weight Loss Calculator):** Computes and renders net absolute weight deltas from day-one baselines alongside the exact percentage of the target distance covered against the main goal.
+*   **L3-PRG-002 (Absolute Body Fat Reduction Compiler):** Aggregates bioelectrical impedance metrics to track net reductions in body fat percentage, dynamically mapping the delta to a total progress completion rate toward the user's targeted body fat threshold.
+*   **L3-PRG-003 (Baseline Re-anchoring Progress Recalculator):** Allows users to update or shift their historical starting origin point (e.g., resetting a baseline post-holiday), instantly wiping old trend histories to execute a full recalculation of progress percentages.
+*   **L3-PRG-004 (Fractional Milestone Notification Trigger):** Monitored by the Notification Engine; periodically audits tracking rows to identify when users cross custom fractional completion thresholds (e.g., passing 40% of the way toward a target), firing a smart motivational push notification.
+*   **L3-PRG-005 (Milestone Accomplishment Status Freezer):** Detects target completion vectors, freezes historical metrics to archive records, and broadcasts a validation flag to the Gamification Engine to trigger reward cycles.
+*   **L3-PRG-006 (Target Parameter Factory Resetter):** Executes a total clear command that purges current active metrics and goals, returning the module configuration variables to factory defaults.
+
+---
+
+### 🥗 DM-6: Nutrition & Integrated Food Domain
