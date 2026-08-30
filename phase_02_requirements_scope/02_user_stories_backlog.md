@@ -73,3 +73,43 @@ This backlog file documents granular, development-ready user stories complete wi
 *   **Then** the application must bypass remote cloud database writing commands to prevent a time-out crash;
 *   **And** securely write the serialized data string payload directly into the local native device storage using the encrypted cache buffer (`L3-MAN-002`);
 *   **And** display a synchronization status tag on the UI dashboard: *"Metrics Saved Locally (Offline Guard Active)"*.
+
+---
+
+## 4. Epic: Algorithmic Timeline Accountability & Rebound Mechanics
+*   **Capabilities Mapped:** `L3-RBD-001 (Fluid Noise Filter)`, `L3-RBD-002 (Caloric Debt Estimator)`, `L3-RBD-003 (Lever Balancer)`, and `L3-REB-003 (Interactive Rebound Selector Interface Handler)`
+*   **Primary Persona Target:** Thomas De Smet (The Stuck Athlete / Software PM)
+
+### 📋 User Story ID: US-ALG-003 (Monday Morning Rebound Protocol Selection)
+**As a** timeline-bound athlete tracking metrics on RecompRatio,  
+**I want** the system to automatically intercept my user interface on Monday morning if a strict timeline deviation is confirmed, forcing me to select an algorithmic recovery lever,  
+**So that** my 12-week fat loss deadline is defended through precise mathematical adjustments rather than open-ended timeline drift.
+
+#### ⚙️ Acceptance Criteria (Gherkin Format)
+
+##### Scenario 1: Separation of True Caloric Deviation vs. Normal Fluid Retention Weight Noise
+*   **Given** that the user "Thomas De Smet" steps on his Renpho scale on Monday morning between 05:00 and 09:00 CET;
+*   **And** his current raw weight entry (`W_current`) shows a spike of `+1.2 kg` relative to his rolling weekly average (`W_7day_avg`);
+*   **When** the system background Analytics Engine runs rule `BR-ALG-003`;
+*   **And** the check confirms that his weekend logged calories exceeded his target budget (`Cal_tracked > Cal_budget`) OR his weekly step count collapsed beneath thresholds (`S_weekly_avg < Target * 0.85`);
+*   **Then** the engine must bypass the `ST-02: TRANSIENT_NOISE` (Amber) fluid state;
+*   **And** trigger system status `ST-03: DEVIATION_UNRESOLVED` (Red State - Locked);
+*   **And** invoke the `Caloric Debt Estimator` to calculate his net baseline surplus (e.g., exactly 800 kcal debt).
+
+##### Scenario 2: UI Lockdown and Presentation of the Interactive Rebound Interface
+*   **Given** that the application state has successfully transitioned into `ST-03: DEVIATION_UNRESOLVED`;
+*   **When** Thomas opens or launches the app on his phone;
+*   **Then** the UI layer must render a non-dismissible modal overlay that temporarily locks and blocks standard entry logs, journals, or dashboard actions;
+*   **And** display a personalized telemetry warning text card: *"Protocol Deviation Analyzed. Your 15% body fat timeline is at risk of drifting by 6 days. Let's engineer the fix."*;
+*   **And** render exactly three branching, interactive radio-button choice cards presenting his custom calculated 72-hour recovery levers:
+    *   **Option A (The Engine Burn):** Scale baseline steps to 15,333 steps/day for 72 hours; keep food targets constant.
+    *   **Option B (The Time Shift):** Enforce a 16:8 Intermittent Fasting window + shave 250 kcal/day off matrix meal plans.
+    *   **Option C (The Hybrid Split):** Shave 75 kcal/day off meals + add 15 minutes of post-workout Stairmaster cardio.
+
+##### Scenario 3: Execution State Switch Upon User Selection (The Branching Path)
+*   **Given** that the Rebound Selector modal is actively locking the user interface;
+*   **When** Thomas taps and validates his choice for **"Option B: The Time Shift"**;
+*   **Then** the system state machine must immediately unlock the UI shell and transition into state `ST-04: REBOUND_EXECUTION`;
+*   **And** update the `DM-5: Objectives & Execution` data tables to programmatically shave 250 kcal from his Monday-through-Wednesday targets while keeping his protein targets locked at 100% optimization;
+*   **And** update `DM-11: Journal Domain` interfaces to structurally hide all Breakfast meal matrix profile templates until the 72-hour recovery window epoch expires;
+*   **And** render a real-time countdown progress widget on the home dashboard banner tracking hours remaining in the protocol (e.g., *"Rebound Protocol Active: 72 Hours Remaining"*).
