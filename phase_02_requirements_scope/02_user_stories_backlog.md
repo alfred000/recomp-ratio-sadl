@@ -148,3 +148,38 @@ This backlog file documents granular, development-ready user stories complete wi
 *   **Then** the engine must strictly exclude all dairy-containing ingredients (e.g., standard whey, cow's milk, regular quark) from the generated options;
 *   **And** substitute verified lactose-free Belgian retail equivalents (e.g., Alpro soy alternatives or lactose-free skyr) while preserving identical protein-to-calorie ratios.
 
+---
+
+## 6. Epic: Deep Bio-Impedance Analytics & Athlete Mode Calibration
+*   **Capabilities Mapped:** `L3-INT-003 (Dashboard Athlete Mode Toggle)`, `L3-BIO-003 (Athlete Mode Calculator)`, `L3-ANL-004 (7-Day Weight Exponential Moving Average Calculator)`, and `L3-VIS-002 (Dual-Axis Composition Metric Overlay)`
+*   **Primary Persona Target:** Maxime "Max" Laurent (The Data-Driven Bodybuilder in Liège)
+
+### 📋 User Story ID: US-BIO-005 (Athlete Mode BIA Calibration & Recomposition Trend Overlay)
+**As a** competitive natural bodybuilder with dense skeletal muscle mass,  
+**I want** to toggle "Athlete Mode" on my bio-impedance calculations and view a 7-day smoothed composition overlay against raw scale weight,  
+**So that** standard clinical formulas do not misclassify my dense muscle tissue as excess body fat, and I do not prematurely slash calories during normal scale plateaus.
+
+#### ⚙️ Acceptance Criteria (Gherkin Format)
+
+##### Scenario 1: Switching Bioelectrical Impedance (BIA) Formulas to Athlete Mode
+*   **Given** that the user "Maxime Laurent" (92 kg, 180 cm) has paired his Renpho smart scale with `DM-3: Telemetry Background Services`;
+*   **And** standard clinical BIA equations calculate his body fat at `19.5%` due to high intracellular water and dense lean tissue;
+*   **When** Max activates the **"Athlete Mode"** toggle inside `DM-2: Daily Hub Dashboard` settings (`L3-INT-003`);
+*   **Then** the `DM-4: Simulation Engine` (`L3-SIM-004`) must immediately switch its impedance resistance coefficients to athletic population constants (`L3-BIO-003`);
+*   **And** recalculate his 13 core body composition parameters within `500ms`, updating his dashboard Body Fat % card to `16.0%` and adjusting his Skeletal Muscle Mass index accordingly;
+*   **And** retroactively apply the Athlete Mode coefficient across his historical scale logs so trend lines remain mathematically consistent.
+
+##### Scenario 2: Suppressing Calorie-Cut Panic During a Scale Plateau via Dual-Axis Overlay
+*   **Given** that Max's raw morning scale weight has remained flat at `90.2 kg` for 6 consecutive days;
+*   **And** his `DM-9: Progress & Bio-Analytics` logs show his Skeletal Muscle Mass increased by `+0.3 kg` while his Body Fat % dropped by `-0.4%`;
+*   **When** Max opens `DM-9: Progress & Bio-Analytics` and selects the **Dual-Axis Composition Overlay** (`L3-VIS-002`) pairing `7-Day Weight EMA` against `Body Fat %`;
+*   **Then** the system must render a smooth dual-axis line chart isolating the downward fat-mass vector from the flat total-mass line;
+*   **And** the `DM-4: Coaching Generator` (`L3-COA-001`) must suppress any automatic calorie-reduction triggers;
+*   **And** display a tactical insight banner: *"True Recomposition Detected: Scale mass is stable (+0.3 kg lean tissue gained, -0.4% fat stripped). Maintain current 2,450 kcal budget."*
+
+##### Scenario 3: Handling Missing BIA Impedance Data (Scale Weight-Only Fallback)
+*   **Given** that Max logs a manual morning weight via `DM-11: Journal Domain` (`L3-UFB-001`) without stepping on a BIA smart scale;
+*   **When** the `DM-9: Trend Smoothing Filter` processes the new entry;
+*   **Then** the system must update the `7-Day Weight EMA` line (`L3-ANL-004`) using the manual mass value;
+*   **And** carry forward the last verified Body Fat % as a dotted projection line rather than plotting a `0%` null drop on the dual-axis chart.
+
