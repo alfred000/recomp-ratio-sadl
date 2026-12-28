@@ -1,1 +1,113 @@
+# Interface Contracts & API Data Payload Specifications
+
+## 1. Document Purpose
+This document defines the RESTful API endpoints, webhook ingestion schemas, idempotency headers, and HTTP error contracts governing communication between RecompRatio's mobile client, background telemetry workers (`DM-3`), and EU-hosted backend microservices (`NFR-SEC-004`).
+
+*   **Base URL (EU-West):** `https://recompratio.be`
+*   **Authentication:** `Authorization: Bearer <JWT_ACCESS_TOKEN>` (15-min TTL per `NFR-SEC-005`)
+*   **Content-Type:** `application/json; charset=utf-8`
+
+---
+
+## 2. Endpoint 1: Inbound Biometric Telemetry Ingestion (`DM-3` $\rightarrow$ `DM-4`)
+*   **Route:** `POST /telemetry/biometrics`
+*   **Capabilities:** `L3-API-001`, `L3-SIG-001`, `L3-SIG-003`, `L3-SIG-005`
+*   **Description:** Ingests normalized scale and wearable payloads (or flushed offline SQLite records). Enforces deduplication via `idempotency_key` and triggers Monday morning Rebound evaluation (`BR-ALG-003`).
+
+### 📥 Request Payload (`200 OK` / `201 Created`)
+```json
+{
+  "idempotency_key": "usr_9f82a1_RENPHO_2026-12-28T07:15:00Z",
+  "user_id": "9f82a1c4-7b12-4e89-9a10-33d8e1b04c21",
+  "source": "RENPHO_API",
+  "recorded_at": "2026-12-28T07:15:00+01:00",
+  "timezone": "Europe/Brussels",
+  "biometrics": {
+    "weight_kg": 87.0,
+    "raw_bia_impedance_ohms": 482.5,
+    "body_fat_pct": 19.2,
+    "skeletal_muscle_kg": 66.1,
+    "visceral_fat_index": 8,
+    "athlete_mode_applied": true
+  },
+  "activity_summary": {
+    "step_count_7d_avg": 8864,
+    "sleep_duration_minutes": 415
+  }
+}
+```
+
+### 📤 Response Payload (`200 OK` — Triggering `ST-03: RED LOCK`)
+```json
+{
+  "status": "PROCESSED",
+  "metric_id": "met_7741b09e-12cd-49f1-88a2-99012f3a110b",
+  "analytics": {
+    "weight_7d_ema": 86.07,
+    "spike_delta_pct": 1.08,
+    "noise_filter_status": "VERIFIED_DEVIATION"
+  },
+  "engine_state_transition": {
+    "previous_state": "ST01_NOMINAL",
+    "current_state": "ST03_DEVIATION_UNRESOLVED",
+    "rebound_required": true,
+    "calculated_debt_kcal": 850,
+    "timeline_drift_days": 5.5
+  }
+}
+```
+
+---
+
+## 3. Endpoint 2: Rebound Protocol Lever Commitment (`DM-2` $\rightarrow$ `DM-4` / `DM-5`)
+*   **Route:** `POST /intelligence/rebound/commit`
+*   **Capabilities:** `L3-RBD-003`, `L3-REB-003`, `L3-XP-001`
+*   **Description:** Unlocks `ST03_DEVIATION_UNRESOLVED`, activates `ST04_REBOUND_EXECUTION` for 72 hours, cascades macro/cardio adjustments to `DM-5`, and emits an asynchronous XP event to `DM-10`.
+
+### 📥 Request Payload
+```json
+{
+  "user_id": "9f82a1c4-7b12-4e89-9a10-33d8e1b04c21",
+  "selected_lever": "OPT_C_HYBRID",
+  "accepted_at": "2026-12-28T07:18:12+01:00"
+}
+```
+
+### 📤 Response Payload (`200 OK`)
+```json
+{
+  "rebound_id": "rbd_5510e8a2-901b-4c33-b711-00492a8e19f0",
+  "engine_state": "ST04_REBOUND_EXECUTION",
+  "window": {
+    "starts_at": "2026-12-28T07:18:12+01:00",
+    "expires_at": "2026-12-31T07:18:12+01:00",
+    "duration_hours": 72
+  },
+  "cascaded_adjustments": {
+    "daily_kcal_shave": 140,
+    "protein_floor_locked_g": 185,
+    "daily_step_override": 10000,
+    "daily_liss_prescription": {
+      "modality": "STAIRMASTER",
+      "duration_minutes": 15
+    }
+  },
+  "gamification_event": {
+    "emitted": true,
+    "event_type": "REBOUND_PROTOCOL_ACCEPTED",
+    "xp_awarded": 50
+  }
+}
+```
+
+---
+
+## 4. Standardized HTTP Governance & Exception Contracts
+
+| HTTP Code | Error Identifier | Triggering Domain / Rule | JSON Error Body & Client Behavior |
+| :--- | :--- | :--- | :--- |
+| **`401 Unauthorized`** | `AUTH_TOKEN_EXPIRED` | `DM-1` (`L3-AUTH-007` / `NFR-SEC-005`) | `{"error": "AUTH_TOKEN_EXPIRED", "action": "PURGE_VOLATILE_AND_LOCK"}` — App immediately locks UI and routes to login screen within `< 100ms`. |
+| **`422 Unprocessable`** | `BIOLOGICAL_SAFETY_FLOOR` | `DM-5` (`L3-TDE-003`) | `{"error": "BIOLOGICAL_SAFETY_FLOOR", "message": "Target below 1,500 kcal male floor."}` — Blocks unsafe crash-diet goal configuration. |
+| **`423 Locked`** | `REBOUND_STATE_LOCKED` | `DM-4` / `DM-11` (`ST03_DEVIATION_UNRESOLVED`) | `{"error": "REBOUND_STATE_LOCKED", "rebound_debt_kcal": 850}` — Blocks standard journal/meal mutations until Rebound modal option is committed. |
+| **`403 Forbidden`** | `PREMIUM_TIER_REQUIRED` | `DM-1` / `DM-2` (`US-FRE-006`) | `{"error": "PREMIUM_TIER_REQUIRED", "feature": "ATHLETE_MODE_BIA"}` — Triggers non-intrusive Freemium upgrade sheet. |
 
