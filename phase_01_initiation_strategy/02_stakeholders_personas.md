@@ -83,3 +83,19 @@ To successfully build RecompRatio, requirements must be elicited from and valida
 *   **Target Timeline:** Open-ended (Long-Term Behavioral Holding Pattern)
 *   **Core Friction:** **Friction 2.4 & 2.2 (The Post-Competition Rebound Spiral).** After achieving a peak physical milestone, Julien faces massive psychological burnout from intense tracking. Mainstream apps have no holding mechanics—they either push for constant weight loss or force an aggressive bulk. Without structured guardrails, he faces the classic post-meet binge spiral, gaining 5kg of pure fat in weeks due to uncalculated fluid and lifestyle reversals.
 *   **RecompRatio Intervention:** RecompRatio switches its algorithmic state machine from Deficit Mode to **The Preservation Engine**. It anchors his 5x5 Matrix to dynamic maintenance calories. If his Renpho scale detects an exponential rise in fat mass (>1.5% in 48 hours), the **Rebound Protocol** intercepts him passively, scaling up his baseline Apple Health NEAT targets to dissipate the post-competition metabolic surplus while allowing him to step away from strict food tracking.
+
+---
+
+### 📱 Persona 7: The "Skeptical Gym Regular" (Charleroi, Wallonia — Free Tier Funnel)
+*   **Name:** Mehdi Benali | **Age:** 24 | **Location:** Charleroi, Wallonia (French-speaking)
+*   **Occupation:** Junior Supply Chain Coordinator
+*   **Athletic Archetype:** Dedicated Recreational Lifter / Hypertrophy Enthusiast (2.5 years training at Basic-Fit)
+*   **Current Metrics:** 81 kg | 18% Body Fat | 179 cm
+*   **Target Metric:** 76 kg | 13% Body Fat
+*   **Target Timeline:** 14 Weeks (Summer Cut)
+*   **Core Frictions & Pain Points:**
+    *   **Subscription Fatigue:** Refuses to pay €15/month upfront for a fitness app until he proves it actually saves him time over his free setup.
+    *   **Scattered Free Tools:** Logs his Basic-Fit bench press and squat numbers in his iPhone Notes app, checks his daily steps in Apple Health, and manually types his morning weight into a basic spreadsheet.
+    *   **Sync Dropouts:** Uses an entry-level Bluetooth scale whose app frequently fails to push weight updates when his phone battery is low, leaving gaps in his weekly tracking.
+*   **How RecompRatio Solves Mehdi's Problem (Free Tier Entry):**
+    *   Enters via the **Free Tier (Data Ingestion Engine)** (`US-FRE-006` & `US-FRE-007`), automatically syncing his Apple Health steps and basic scale weight onto one unified hub while logging his Basic-Fit sets/reps in the integrated workout tracker—positioning him as a prime conversion candidate for Premium closed-loop macro cycling once he hits his first plateau.
