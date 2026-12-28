@@ -183,3 +183,52 @@ This backlog file documents granular, development-ready user stories complete wi
 *   **Then** the system must update the `7-Day Weight EMA` line (`L3-ANL-004`) using the manual mass value;
 *   **And** carry forward the last verified Body Fat % as a dotted projection line rather than plotting a `0%` null drop on the dual-axis chart.
 
+---
+
+## 7. Epic: Freemium Acquisition & Core Data Ingestion (Free Tier)
+*   **Capabilities Mapped:** `L3-API-001 (Background Step Poller)`, `L3-HUB-002 (Unified Stream Display)`, `L3-UFB-001 (Manual Sensor Fallback Weight Recorder)`, `L3-UFB-002 (Manual Activity Output Step Estimator)`, and `L3-EXE-001 (Multiplex Set Performance Logger)`
+*   **Primary Persona Target:** Mehdi Benali (The Skeptical Gym Regular — Charleroi, Wallonia)
+
+### 📋 User Story ID: US-FRE-006 (The Inverted Sync & 5-Second Fail-Safe Manual Log)
+**As** Mehdi Benali, a skeptical gym-goer onboarding onto RecompRatio's Free Tier,  
+**I want** the app to automatically pull my basic daily steps and body weight from Apple Health while giving me a 5-second manual entry fallback screen,  
+**So that** I can replace my scattered spreadsheet and Apple Health checks with one unified dashboard without paying upfront or losing data when my Bluetooth scale fails to sync.
+
+#### ⚙️ Acceptance Criteria (Gherkin Format)
+
+##### Scenario 1: Automated Background Ingestion of Basic Health Metrics (The Inverted Sync)
+*   **Given** that Mehdi holds an active `FREE_TIER` account in `DM-1: Identity & Profile Domain`;
+*   **And** has granted read-only OS permissions for `Steps` and `Body Mass` via Apple HealthKit (`L3-ONB-006`);
+*   **When** the `DM-3: Background Step Poller` (`L3-API-001`) executes its scheduled 15-minute sync cycle;
+*   **Then** the system must ingest his latest cumulative step count and raw body weight payload;
+*   **And** render both values cleanly inside `DM-2: Inverse Data Ingestion Dashboard` (`L3-HUB-002`);
+*   **And** enforce tier boundaries by locking deep bio-impedance fields (Visceral Fat, Skeletal Muscle Mass, Athlete Mode) behind a non-intrusive Premium upgrade badge.
+
+##### Scenario 2: Rapid 5-Second Fail-Safe Manual Entry Override
+*   **Given** that Mehdi's entry-level Bluetooth scale fails to push his morning weigh-in to Apple Health;
+*   **When** Mehdi taps the **"5-Second Fail-Safe Log"** quick-action button on the dashboard (`L3-INT-002`);
+*   **Then** `DM-11: Journal Domain` must open a lightweight, single-screen manual entry card (`L3-UFB-001` / `L3-UFB-002`) featuring pre-focused numeric keypads for `Weight (kg)`, `Steps`, `Calories`, and `Protein (g)`;
+*   **And** allow Mehdi to input and commit all four values in under 5 seconds (`<= 3 taps` from dashboard to save);
+*   **And** immediately recalculate his dashboard's remaining calorie balance (`L3-BAL-001`).
+
+---
+
+### 📋 User Story ID: US-FRE-007 (Basic Gym Workout Set & Rep Logger)
+**As** Mehdi Benali, a regular lifter training 4x/week at Basic-Fit in Charleroi,  
+**I want** to digitally log my exercises, working weights, and repetitions during my session with an integrated rest timer,  
+**So that** I can ditch my messy iPhone Notes workout logs and track progressive overload inside the same app as my daily weight and steps.
+
+#### ⚙️ Acceptance Criteria (Gherkin Format)
+
+##### Scenario 1: Logging Standard Sets, Reps, and Load Weight
+*   **Given** that Mehdi (`FREE_TIER`) starts an active Push-Day training session inside `DM-7: Workout Tracking Domain`;
+*   **And** selects "Barbell Bench Press" from the core exercise library;
+*   **When** Mehdi enters `85 kg` for Load and `8` for Reps and taps the set-completion checkmark (`L3-EXE-001`);
+*   **Then** the system must save the completed set to his active session log and display his previous best set directly above the input row for quick progressive-overload reference;
+*   **And** automatically launch the `L3-EXE-002: Automated Rest-Window Countdown Timer` (default `90 seconds`).
+
+##### Scenario 2: Tier Boundary Enforcement on Closed-Loop Macro Cycling
+*   **Given** that Mehdi (`FREE_TIER`) completes and saves his Push-Day resistance workout in `DM-7`;
+*   **When** the session finishes and writes to the database;
+*   **Then** the system must log his completed workout duration and basic tonnage to his history;
+*   **And** keep his `DM-5` daily calorie and carbohydrate targets static at his baseline setting, displaying a contextual conversion prompt: *"Upgrade to RecompRatio Premium to auto-boost training-day carbs based on today's lifting volume."*
