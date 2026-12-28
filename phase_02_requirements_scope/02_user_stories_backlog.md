@@ -113,3 +113,38 @@ This backlog file documents granular, development-ready user stories complete wi
 *   **And** update the `DM-5: Objectives & Execution` data tables to programmatically shave 250 kcal from his Monday-through-Wednesday targets while keeping his protein targets locked at 100% optimization;
 *   **And** update `DM-11: Journal Domain` interfaces to structurally hide all Breakfast meal matrix profile templates until the 72-hour recovery window epoch expires;
 *   **And** render a real-time countdown progress widget on the home dashboard banner tracking hours remaining in the protocol (e.g., *"Rebound Protocol Active: 72 Hours Remaining"*).
+
+---
+
+## 5. Epic: Zero-Friction Nutrition Execution (The 5x5 Curated Food Matrix)
+*   **Capabilities Mapped:** `L3-DB-001 (5x5 Curated Food Catalog)`, `L3-BIO-001 (Profile Ingestion - Budget & Allergen Constraints)`, `L3-TTC-001 (One-Tap Matrix Validator)`, and `L3-XP-001 (Asynchronous Event Validation Listener)`
+*   **Primary Persona Target:** Daan Martens (The "8-to-17" Shredded Student in Leuven)
+
+### 📋 User Story ID: US-MTX-004 (Localized 5x5 Matrix Generation & Tick-to-Commit Logging)
+**As a** budget-conscious student athlete using RecompRatio,  
+**I want** the system to generate 5 pre-calculated, macro-matched meal options per slot using affordable Belgian supermarket staples that I can log with a single tap,  
+**So that** I eliminate tracking exhaustion, stay within my student grocery budget, and hit my fat-loss macros without scanning barcodes.
+
+#### ⚙️ Acceptance Criteria (Gherkin Format)
+
+##### Scenario 1: Automated Generation of Budget-Constrained Belgian Meal Matrix
+*   **Given** that the user "Daan Martens" has configured his profile in `DM-1` with a "Budget / Student" tier preference and a `2,100 kcal` daily cutting target;
+*   **And** he has set his preferred meal frequency to 3 main meals + 1 post-workout snack;
+*   **When** the `DM-5: Objectives & Execution Engine` compiles his daily meal plan at `00:00:01 CET`;
+*   **Then** the `DM-6: Nutrition Domain` must query the internal `5x5 Curated Food Catalog` (`L3-DB-001`) filtering strictly for cost-effective retail staples available at Belgian chains (**Colruyt / Aldi**);
+*   **And** render exactly 5 distinct, macro-matched meal profiles per slot (e.g., Breakfast Options 1–5) where each option sits within a `±15 kcal` and `±2g Protein` variance of that slot's target budget.
+
+##### Scenario 2: One-Tap "Tick-to-Commit" Intake Logging & Asynchronous XP Dispatch
+*   **Given** that Daan is viewing his "Lunch" slot inside `DM-11: Journal Domain` showing his 5 curated options;
+*   **And** he eats "Option 2: Colruyt Everyday Chicken Breast, Basmati Rice & Frozen Broccoli (650 kcal | 55g P | 70g C | 12g F)";
+*   **When** Daan taps the **"Tick-to-Commit"** validation checkbox next to Option 2;
+*   **Then** the system must immediately commit the exact macronutrient values to today's active intake ledger without requiring barcode scanning or weight adjustments;
+*   **And** update the `DM-2: Daily Hub Dashboard` remaining calorie and macro gauges in real time (`< 200ms` latency);
+*   **And** fire an asynchronous `MEAL_COMMITTED` event to `DM-10: Gamification Engine` (`L3-XP-001`) to silently award `+25 XP` toward his daily consistency streak.
+
+##### Scenario 3: Allergen & Intolerance Exclusion Boundary Check
+*   **Given** that a user profile (e.g., Sarah Peeters) has a `Lactose Intolerance` flag saved in `DM-1: Biological Baseline Mapping`;
+*   **When** the `5x5 Curated Food Matrix` generates her 5 meal profiles for any slot;
+*   **Then** the engine must strictly exclude all dairy-containing ingredients (e.g., standard whey, cow's milk, regular quark) from the generated options;
+*   **And** substitute verified lactose-free Belgian retail equivalents (e.g., Alpro soy alternatives or lactose-free skyr) while preserving identical protein-to-calorie ratios.
+
