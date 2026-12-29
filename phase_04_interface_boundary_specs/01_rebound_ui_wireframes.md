@@ -1,5 +1,10 @@
 # UI/UX System Behavioral Wireframe Specifications
 
+> 📌 **Document Scope (Flagship Screen States):** This file illustrates RecompRatio's three primary behavioral screen states (Daily Hub, Monday Rebound Lockdown Modal, & 5-Second Fail-Safe Card).  
+> 🛠️ **Full Implementation Wireframes:** For complete UI/UX specifications across onboarding, recipe building, workout timers, and analytics sheets, see [`wireframes_by_domain/`](./wireframes_by_domain/).
+
+---
+
 ## 1. Document Purpose
 This document defines the low-fidelity wireframe layouts, interactive state transitions, and front-end behavioral rules for RecompRatio's three primary screens. Each UI component is explicitly traced back to its governing Functional Capability (`DM-1` through `DM-11`) and database state.
 
