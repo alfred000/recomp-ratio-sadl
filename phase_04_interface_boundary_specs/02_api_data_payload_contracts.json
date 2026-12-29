@@ -1,20 +1,19 @@
 # Interface Contracts & API Data Payload Specifications
 
 ## 1. Document Purpose
-This document defines the RESTful API endpoints, webhook ingestion schemas, idempotency headers, and HTTP error contracts governing communication between RecompRatio's mobile client, background telemetry workers (`DM-3`), and EU-hosted backend microservices (`NFR-SEC-004`).
+Defines the RESTful API endpoints, webhook ingestion schemas, Keycloak OIDC bearer governance, and HTTP error contracts governing communication between RecompRatio's mobile client and EU-hosted microservices (`NFR-SEC-004`).
 
 *   **Base URL (EU-West):** `https://recompratio.be`
-*   **Authentication:** `Authorization: Bearer <JWT_ACCESS_TOKEN>` (15-min TTL per `NFR-SEC-005`)
+*   **Authentication:** `Authorization: Bearer <KEYCLOAK_OIDC_JWT>` (15-min TTL per `NFR-SEC-005`)
 *   **Content-Type:** `application/json; charset=utf-8`
 
 ---
 
 ## 2. Endpoint 1: Inbound Biometric Telemetry Ingestion (`DM-3` $\rightarrow$ `DM-4`)
 *   **Route:** `POST /telemetry/biometrics`
-*   **Capabilities:** `L3-API-001`, `L3-SIG-001`, `L3-SIG-003`, `L3-SIG-005`
-*   **Description:** Ingests normalized scale and wearable payloads (or flushed offline SQLite records). Enforces deduplication via `idempotency_key` and triggers Monday morning Rebound evaluation (`BR-ALG-003`).
+*   **Capabilities:** `L3-API-001`, `L3-SIG-001`, `L3-SIG-003`, `L3-SIG-005`, `L3-SIM-004`
 
-### 📥 Request Payload (`200 OK` / `201 Created`)
+### 📥 Request Payload
 ```json
 {
   "idempotency_key": "usr_9f82a1_RENPHO_2026-12-28T07:15:00Z",
@@ -25,9 +24,6 @@ This document defines the RESTful API endpoints, webhook ingestion schemas, idem
   "biometrics": {
     "weight_kg": 87.0,
     "raw_bia_impedance_ohms": 482.5,
-    "body_fat_pct": 19.2,
-    "skeletal_muscle_kg": 66.1,
-    "visceral_fat_index": 8,
     "athlete_mode_applied": true
   },
   "activity_summary": {
@@ -37,15 +33,26 @@ This document defines the RESTful API endpoints, webhook ingestion schemas, idem
 }
 ```
 
-### 📤 Response Payload (`200 OK` — Triggering `ST-03: RED LOCK`)
+### 📤 Response Payload (`200 OK` — 13 BIA Metrics + `ST-03` Rebound Trigger)
 ```json
 {
   "status": "PROCESSED",
   "metric_id": "met_7741b09e-12cd-49f1-88a2-99012f3a110b",
-  "analytics": {
+  "bia_13_metrics": {
+    "weight_kg": 87.0,
     "weight_7d_ema": 86.07,
-    "spike_delta_pct": 1.08,
-    "noise_filter_status": "VERIFIED_DEVIATION"
+    "bmi": 27.4,
+    "body_fat_pct": 19.2,
+    "fat_free_mass_kg": 70.3,
+    "subcutaneous_fat_pct": 16.4,
+    "visceral_fat_index": 8,
+    "body_water_pct": 58.9,
+    "skeletal_muscle_pct": 51.8,
+    "muscle_mass_kg": 66.1,
+    "bone_mass_kg": 3.4,
+    "protein_pct": 18.6,
+    "bmr_kcal": 1945,
+    "metabolic_age": 26
   },
   "engine_state_transition": {
     "previous_state": "ST01_NOMINAL",
@@ -59,10 +66,9 @@ This document defines the RESTful API endpoints, webhook ingestion schemas, idem
 
 ---
 
-## 3. Endpoint 2: Rebound Protocol Lever Commitment (`DM-2` $\rightarrow$ `DM-4` / `DM-5`)
+## 3. Endpoint 2: Rebound Protocol Lever Commitment (`DM-2` $\rightarrow$ `DM-4` / `DM-5` / `DM-10`)
 *   **Route:** `POST /intelligence/rebound/commit`
-*   **Capabilities:** `L3-RBD-003`, `L3-REB-003`, `L3-XP-001`
-*   **Description:** Unlocks `ST03_DEVIATION_UNRESOLVED`, activates `ST04_REBOUND_EXECUTION` for 72 hours, cascades macro/cardio adjustments to `DM-5`, and emits an asynchronous XP event to `DM-10`.
+*   **Capabilities:** `L3-RBD-003`, `L3-REB-003`, `L3-XP-001`, `L3-XP-004`
 
 ### 📥 Request Payload
 ```json
@@ -95,7 +101,9 @@ This document defines the RESTful API endpoints, webhook ingestion schemas, idem
   "gamification_event": {
     "emitted": true,
     "event_type": "REBOUND_PROTOCOL_ACCEPTED",
-    "xp_awarded": 50
+    "base_xp": 50,
+    "streak_multiplier": 1.5,
+    "total_xp_awarded": 75
   }
 }
 ```
@@ -106,8 +114,8 @@ This document defines the RESTful API endpoints, webhook ingestion schemas, idem
 
 | HTTP Code | Error Identifier | Triggering Domain / Rule | JSON Error Body & Client Behavior |
 | :--- | :--- | :--- | :--- |
-| **`401 Unauthorized`** | `AUTH_TOKEN_EXPIRED` | `DM-1` (`L3-AUTH-007` / `NFR-SEC-005`) | `{"error": "AUTH_TOKEN_EXPIRED", "action": "PURGE_VOLATILE_AND_LOCK"}` — App immediately locks UI and routes to login screen within `< 100ms`. |
-| **`422 Unprocessable`** | `BIOLOGICAL_SAFETY_FLOOR` | `DM-5` (`L3-TDE-003`) | `{"error": "BIOLOGICAL_SAFETY_FLOOR", "message": "Target below 1,500 kcal male floor."}` — Blocks unsafe crash-diet goal configuration. |
+| **`401 Unauthorized`** | `KEYCLOAK_TOKEN_EXPIRED` | `DM-1` (`L3-AUTH-007` / `NFR-SEC-005`) | `{"error": "KEYCLOAK_TOKEN_EXPIRED", "action": "PURGE_VOLATILE_AND_LOCK"}` — App locks UI `< 100ms` and routes to Keycloak OIDC gateway. |
+| **`422 Unprocessable`** | `BIOLOGICAL_SAFETY_FLOOR` | `DM-5` (`L3-TDE-003`) | `{"error": "BIOLOGICAL_SAFETY_FLOOR", "message": "Configuration breaches safe physiological energy floor."}` — Blocks unsafe crash-diet setup. |
+| **`422 Unprocessable`** | `RECIPE_NESTING_LIMIT` | `DM-6` (`L3-RMG-004`) | `{"error": "RECIPE_NESTING_LIMIT", "message": "Max recipe depth (3) or circular loop detected."}` — Blocks invalid recipe nesting. |
 | **`423 Locked`** | `REBOUND_STATE_LOCKED` | `DM-4` / `DM-11` (`ST03_DEVIATION_UNRESOLVED`) | `{"error": "REBOUND_STATE_LOCKED", "rebound_debt_kcal": 850}` — Blocks standard journal/meal mutations until Rebound modal option is committed. |
 | **`403 Forbidden`** | `PREMIUM_TIER_REQUIRED` | `DM-1` / `DM-2` (`US-FRE-006`) | `{"error": "PREMIUM_TIER_REQUIRED", "feature": "ATHLETE_MODE_BIA"}` — Triggers non-intrusive Freemium upgrade sheet. |
-
