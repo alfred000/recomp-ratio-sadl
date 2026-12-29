@@ -1,5 +1,10 @@
 # Interface Contracts & API Data Payload Specifications
 
+> 📌 **Document Scope (Core Integration Overview):** This file highlights RecompRatio's primary biometric webhook, Rebound state mutation, and HTTP `401`/`422`/`423` governance contracts.  
+> 🛠️ **Full Implementation Endpoints:** For complete REST/OIDC payload specifications across all 11 domains, see [`api_by_domain/`](./api_by_domain/).
+
+---
+
 ## 1. Document Purpose
 Defines the RESTful API endpoints, webhook ingestion schemas, Keycloak OIDC bearer governance, and HTTP error contracts governing communication between RecompRatio's mobile client and EU-hosted microservices (`NFR-SEC-004`).
 
