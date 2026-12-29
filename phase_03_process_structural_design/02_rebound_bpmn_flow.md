@@ -1,16 +1,51 @@
 # Dynamic Process Modeling: BPMN & Sequence Flows
 
 ## 1. Document Purpose
-This document visualizes the end-to-end orchestration across RecompRatio's 11 domains for our two most critical operational workflows:
-1. **Monday Morning Telemetry Ingestion & Rebound Protocol Flow** (Cross-Domain Sequence Diagram)
-2. **Wearable Signal Dropout & Offline Fallback Process** (BPMN Decision Flow)
-
-*Note: All diagrams are written in native Mermaid.js syntax for automatic visual rendering on GitHub.*
+This document visualizes end-to-end orchestration across RecompRatio's 11 domains and external **Keycloak IAM** boundary:
+1. **Keycloak OIDC Authentication & Silent JWT Refresh Flow** (`DM-1` / `US-IDM-001..002`)
+2. **Monday Morning Telemetry Ingestion & Rebound Protocol Flow** (`DM-3` $\rightarrow$ `DM-4` $\rightarrow$ `DM-2` $\rightarrow$ `DM-5` $\rightarrow$ `DM-10`)
+3. **Wearable Signal Dropout & Offline Fallback Process** (`DM-3` $\rightarrow$ `DM-11` $\rightarrow$ `DM-2`)
 
 ---
 
-## 2. Sequence Diagram: Monday Morning Rebound Protocol Execution
-**Actors & Domains:** User (`Thomas De Smet`), `DM-3 (Telemetry Background Services)`, `DM-4 (Intelligence & Insights)`, `DM-2 (Daily Hub Dashboard)`, `DM-5 (Objectives & Execution)`, and `DM-10 (Gamification Engine)`.
+## 2. Sequence Diagram: Keycloak OIDC Login & Silent Token Refresh (`DM-1`)
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Athlete as Athlete (FR/NL/EN)
+    participant App as RecompRatio Mobile Client
+    participant KC as Keycloak IAM (EU-West)
+    participant API as RecompRatio Core Backend (DM-1)
+
+    Athlete->>App: Taps "Sign In / Register"
+    App->>KC: Redirects via OAuth 2.0 Authorization Code + PKCE (locale=fr-BE)
+    KC-->>Athlete: Renders Localized Login / Registration Gateway
+    Athlete->>KC: Submits Credentials & Verifies Email
+    KC-->>App: Returns Authorization Code
+    App->>KC: Exchanges Code + PKCE Verifier for Tokens
+    KC-->>App: Issues JWT Access Token (15m TTL) + Rotating Refresh Token
+    App->>API: GET /users/me (Bearer JWT)
+    API->>API: Validates JWT Signature & Extracts keycloak_sub UUID
+    alt First Login (New keycloak_sub)
+        API-->>App: Provisioned User (onboarding_complete = false) -> Route to ONB-01
+    else Existing User
+        API-->>App: Returns Profile & Engine State -> Hydrate DM-2 Hub
+    end
+
+    Note over App, KC: Silent Refresh Loop (< 5m before JWT expiry)
+    App->>KC: POST /protocol/openid-connect/token (grant_type=refresh_token)
+    alt Refresh Valid
+        KC-->>App: New JWT Access Token + Rotated Refresh Token
+    else Refresh Expired / Revoked Remotely (US-IDM-002)
+        KC-->>App: HTTP 401 Unauthorized
+        App->>App: Purge Volatile Memory & Lock UI (< 100ms) -> Login Screen
+    end
+```
+
+---
+
+## 3. Sequence Diagram: Monday Morning Rebound Protocol Execution (`DM-3` $\rightarrow$ `DM-10`)
 
 ```mermaid
 sequenceDiagram
@@ -23,9 +58,9 @@ sequenceDiagram
     participant DM10 as DM-10: Gamification Engine
 
     Note over Athlete, DM3: Monday 07:15 CET Weigh-In
-    Athlete->>DM3: Steps on Renpho Smart Scale (87.0 kg)
+    Athlete->>DM3: Steps on Renpho Smart Scale (87.0 kg, 482.5 Ω)
     DM3->>DM3: Parse BIA Payload & Filter Sensor Noise (L3-SIG-001/003)
-    DM3->>DM4: Push Normalized Biometric Payload (Weight, BF%, Muscle Mass)
+    DM3->>DM4: Push Normalized Biometric Payload (13 BIA Metrics Computed)
 
     Note over DM4: Rule Evaluation (BR-ALG-001 to 003)
     DM4->>DM4: Compare W_current (87.0 kg) vs W_7day_avg (86.07 kg)
@@ -44,28 +79,24 @@ sequenceDiagram
     DM2->>DM4: Commit Recovery Lever Selection
     DM4->>DM5: Cascade 72h Adjustment (-140 kcal/day + 15m LISS Cardio)
     DM4->>DM2: Transition State to ST-04: REBOUND_EXECUTION (72h Countdown)
-    DM4-->>DM10: Emit Asynchronous Event: REBOUND_PROTOCOL_ACCEPTED (+50 XP)
+    DM4-->>DM10: Emit Asynchronous Event: REBOUND_PROTOCOL_ACCEPTED (+50 XP * Streak)
 ```
 
 ---
 
-## 3. BPMN Process Flow: Telemetry Heartbeat & Universal Manual Fallback
-**Domains Involved:** `DM-3 (Telemetry Background Services)`, `DM-11 (Journal Domain)`, `DM-2 (Daily Hub Dashboard)`.
-**Business Purpose:** Ensures zero data loss when Bluetooth/API streams drop out or the athlete trains in an offline basement gym (`NFR-PRF-002`).
+## 4. BPMN Process Flow: Telemetry Heartbeat & Universal Manual Fallback
 
 ```mermaid
 flowchart TD
     Start([Start: 15-Min Background Sync Cycle]) --> Poll[DM-3: Poll Apple Health / Renpho Cloud API]
     Poll --> CheckConn{Heartbeat Response <br/> within 45s?}
 
-    %% Happy Path
     CheckConn -- Yes (Healthy) --> NoiseFilter[L3-SIG-003: Apply Rolling Median Noise Filter]
     NoiseFilter --> NetCheck{Device Online?}
     NetCheck -- Yes --> CloudWrite[(Write to EU Cloud DB)]
     CloudWrite --> DashUpdate[DM-2: Hydrate Daily Hub Dashboard < 800ms]
     DashUpdate --> EndHappy([End: Sync Complete])
 
-    %% Exception / Fallback Path
     CheckConn -- No (Timeout > 45s) --> MarkDrop[L3-SIG-002: Flag Connection Status = DROPPED]
     MarkDrop --> TriggerFB[L3-SIG-004: Invoke Core Fallback Engine Trigger]
     TriggerFB --> PushAlert[Dispatch Local Push: 'Sync Interrupted - Manual Card Ready']
@@ -73,7 +104,6 @@ flowchart TD
     OpenJournal --> UserInput[/Athlete Enters Weight, Steps, Macros <= 3 Taps/]
     UserInput --> OfflineCheck{Device Online?}
 
-    %% Offline Local Cache Loop
     OfflineCheck -- No (Airplane Mode / Basement Gym) --> LocalCache[(L3-MAN-002: Write to Encrypted Local SQLite Cache)]
     LocalCache --> BadgeOffline[DM-2: Display 'Offline Guard Active' Tag]
     BadgeOffline --> WaitNet([Background Listener Awaits Network Restoration])
@@ -82,11 +112,4 @@ flowchart TD
 
     OfflineCheck -- Yes --> CloudWrite
 ```
-
----
-
-## 4. Process Governance & Exception Rules
-1. **Idempotency Guarantee (`L3-SIG-005`):** Every manual fallback record and background telemetry payload carries a composite unique key (`user_id + metric_type + timestamp_bucket`) so offline batch reconciliation never creates duplicate scale or step entries.
-2. **State Lock Integrity (`ST-03`):** While in `ST-03: DEVIATION_UNRESOLVED`, API write endpoints for `DM-11: Journal Domain` return `HTTP 423 Locked` until a valid Rebound Protocol choice (`A`, `B`, or `C`) is committed.
-
 
