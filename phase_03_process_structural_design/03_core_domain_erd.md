@@ -1,5 +1,10 @@
 # Structural Data Modeling: Core Domain ERD & Relational Schema
 
+> 📌 **Document Scope (Master Hub-and-Spoke Overview):** This diagram presents the high-level relational architecture connecting RecompRatio's core entities across domains for executive review.  
+> 🛠️ **Full Implementation Schemas:** For normalized PostgreSQL tables, indexes, and constraints per bounded context, see [`erd_by_domain/`](./erd_by_domain/).
+
+---
+
 ## 1. Document Purpose
 Defines the normalized relational database schema (hosted in `eu-west-1` / `eu-central-1` per `NFR-SEC-004`) supporting all 11 domains, **Keycloak OIDC identity linking**, **13-parameter BIA composition records**, **polymorphic recipes**, **fasting/habit streaks**, and **Rebound state tracking**.
 
