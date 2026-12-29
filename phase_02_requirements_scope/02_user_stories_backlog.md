@@ -1,5 +1,9 @@
 # Agile Product Backlog: User Stories & Acceptance Criteria
 
+> 📌 **Document Scope (Executive Hero Slice):** This file showcases RecompRatio's core flagship workflows (Macro Cycling, Signal Dropout Fallback, Rebound Selector, 5x5 Matrix, & Freemium Acquisition) for rapid portfolio review.  
+> 🛠️ **Full Implementation Specs:** For 100% coverage across all 11 domains (including Keycloak IAM, Polymorphic Recipes, & Gamification XP), see [`backlog_by_domain/`](./backlog_by_domain/) and [`04_traceability_matrix.md`](./04_traceability_matrix.md).
+
+---
 ## 1. Domain Context: DM-5 Objectives & Execution Domain
 This backlog file documents granular, development-ready user stories complete with behavior-driven development (BDD) acceptance criteria to map the execution parameters of the RecompRatio core domains.
 
